@@ -34,6 +34,7 @@ FONT = {k: v.split("/") for k, v in {
 }.items()}
 
 ICONS = {
+"LINKEDIN":["..............",".##...........",".##...........","..............",".##.##.####...",".##.#########.",".##.###...###.",".##.##.....##.",".##.##.....##.",".##.##.....##.",".##.##.....##.",".##.##.....##.",".##.##.....##.",".............."],
 "WEB":["....######....","..##..##..##..",".#...#..#...#.",".#...#..#...#.","#...#....#...#","#...#....#...#","##############","##############","#...#....#...#","#...#....#...#",".#...#..#...#.",".#...#..#...#.","..##..##..##..","....######...."],
 "RAG":["#########.....","#.......#.....","#.#####.#.....","#.......#.....","#.###.####....","#....#....#...","#.#.#......#..","#...#......#..","#.#.#......#..","#....#....#...","#.....#####...","#.......#.##..","#########..##.","............##"],
 "PYTHON":["....#######...","...##.######..","...#########..","........####..","..##########..",".###########..",".####.........",".####.........",".###########..","..###########.",".........####.","..##########..","..#########...",".............."],
@@ -162,15 +163,15 @@ def heading(name, t):
     n = Canvas(400, 14); w = n.text(0, 0, t, RED, True)-2; n.w = w
     save(name, n, t.capitalize(), scale=2)
 
-def website():
+def button(name, icon, label, title):
     cv = Canvas(300, 27)
-    end = Canvas(300, 1).text(0, 0, WEBSITE, BLACK)
+    end = Canvas(300, 1).text(0, 0, label, BLACK)
     cv.w = 29 + end + 22
     cv.rect(0, 0, cv.w, 27, BLACK); cv.rect(4, 4, 19, 19, RED)
-    cv.art(7, 7, ICONS["WEB"], BLACK); x = cv.text(29, 10, WEBSITE, WHITE) + 5
+    cv.art(7, 7, ICONS[icon], BLACK); x = cv.text(29, 10, label, WHITE) + 5
     cv.rect(x, 13, 9, 1, RED)
     for k in range(4): cv.rect(x+6+k, 10+k, 1, 7-2*k, RED)
-    save("website.svg", cv, "Visit " + WEBSITE.lower())
+    save(name, cv, title)
 
 def tools():
     cv = Canvas(300, 89)
@@ -190,5 +191,7 @@ def tools():
         cv.art(x+7, y+7, ICONS[t], BLACK); cv.text(x+29, y+10, t, WHITE)
     save("tools.svg", cv, "Tools: RAG, " + ", ".join(TOOLS))
 
-banner(); card_fca(); website(); tools()
+banner(); card_fca(); tools()
+button("website.svg", "WEB", WEBSITE, "Visit " + WEBSITE.lower())
+button("linkedin.svg", "LINKEDIN", "LINKEDIN", "LinkedIn")
 heading("h-project.svg", "PROJECT"); heading("h-tools.svg", "TOOLS")

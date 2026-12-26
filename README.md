@@ -3,6 +3,7 @@
 Hi, I'm Sree. I'm an AI engineer working in Python. I build tools that show where an answer came from, and say so when they don't know.
 
 <a href="https://www.sreevxm.com"><img src="assets/website.svg" height="60" alt="Visit my website, sreevxm.com"></a>
+<a href="https://www.linkedin.com/in/sriram-vaithiyanathan-mekala1206"><img src="assets/linkedin.svg" height="60" alt="Message me on LinkedIn"></a>
 
 <h2><img src="assets/h-project.svg" height="28" alt="Project"></h2>
 
