@@ -27,6 +27,8 @@ Checks every invoice line against the order and the delivery. AI reads, code dec
 
 I set the goals, design and tests, and build with AI coding assistants.
 
+**Course:** CS50P, Harvard's online Introduction to Programming with Python (finished 2026).
+
 <h2><img src="assets/h-tools.svg" height="28" alt="Tools"></h2>
 
 <img src="assets/tools.svg" width="100%" alt="RAG (search, rerank, answer, cite), Python, LangGraph, FastAPI, Pydantic, embeddings, the Claude API, SQLite, Streamlit and React">
