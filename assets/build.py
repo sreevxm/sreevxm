@@ -9,7 +9,8 @@ NAME = "SREE"                                  # letter() draws S, R and E
 TAGLINE = ["AI ENGINEER. I BUILD TOOLS", "THAT SHOW THEIR SOURCES."]
 WEBSITE = "SREEVXM.COM"
 RAG_STEPS = ["SEARCH", "RERANK", "ANSWER", "CITE"]   # shown on the wide RAG tile
-TOOLS = ["PYTHON", "LANGGRAPH", "FASTAPI", "PYDANTIC", "EMBEDDINGS", "CLAUDE API"]
+TOOLS = ["PYTHON", "LANGGRAPH", "FASTAPI", "PYDANTIC", "EMBEDDINGS", "CLAUDE API",
+         "SQLITE", "STREAMLIT", "REACT"]
 
 RED, BLACK, SLATE = "#ac3b25", "#0a0a0a", "#1c242c"   # oxide red, jet black
 SKIN, SHADE, WHITE, GREY = "#fac06a", "#e28e4c", "#ffffff", "#cdcbd0"
@@ -43,6 +44,9 @@ ICONS = {
 "PYDANTIC":["...........##.","..........###.",".#######.###..",".#......###...",".#.....###....",".#.##.###.....",".#.#####..#...",".#..###...#...",".#...#....#...",".#........#...",".#........#...",".##########...","..............",".............."],
 "EMBEDDINGS":["#.............","#......##.....","#......##..##.","#..........##.","#...##........","#...##..##....","#.......##....","#.............","#..##.....##..","#..##.....##..","#.............","#.............","##############",".............."],
 "CLAUDE API":[".............","..##########..",".############.",".############.",".##..##..####.",".############.",".############.",".##......####.",".############.","..##########..","...###........","...##.........","...#..........",".............."],
+"SQLITE":["...########...",".############.",".############.","...########...",".#..........#.",".############.",".############.","...########...",".#..........#.",".############.",".############.","...########...","..............",".............."],
+"STREAMLIT":["##############","#.#.#........#","##############","#............#","#..##........#","#.####.#####.#","#..##........#","#............#","#........##..#","#.######.###.#","#........##..#","#............#","##############",".............."],
+"REACT":["....##..##....","...#..##..#...","...#..##..#...","...#.#..#.#...",".############.","#...#....#...#","#..#..##..#..#","#..#..##..#..#","#...#....#...#",".############.","...#.#..#.#...","...#..##..#...","...#..##..#...","....##..##...."],
 }
 
 class Canvas:
@@ -159,6 +163,42 @@ def card_fca():
     save("project-fca.svg", cv, "FCA Handbook Assistant", f'<g class="m">{mark.paths()}</g>',
          ".m{animation:m 6s steps(1) infinite}@keyframes m{0%{opacity:0}12%{opacity:1}100%{opacity:1}}")
 
+def card_datasherlock():
+    cv = Canvas(300, 64, BLACK)
+    cv.text(14, 25, "DATASHERLOCK", WHITE, True)
+    cv.rect(14, 25, 3, 2, WHITE); cv.rect(14, 37, 3, 2, WHITE)   # square corners, so D is not read as O
+    cv.rect(180, 56, 106, 1, GREY)
+    for i, h in enumerate((18, 23, 20, 38, 24, 21, 27)):   # daily revenue, one day is wrong
+        cv.rect(182+i*15, 56-h, 12, h, RED if i == 3 else GREY)
+    lens = Canvas(300, 64)
+    cx, cy = 233, 20
+    for k in range(9): lens.rect(cx+7+k, cy+8+k, 6, 5, BLACK)   # dark edge, so the handle shows on grey
+    for y in range(64):
+        for x in range(300):
+            if 11 <= ((x-cx+.5)**2 + (y-cy+.5)**2)**.5 < 13.5: lens.dot(x, y, WHITE)
+    for k in range(9): lens.rect(cx+8+k, cy+8+k, 4, 3, WHITE)
+    save("project-datasherlock.svg", cv, "DataSherlock", f'<g class="l">{lens.paths()}</g>',
+         ".l{animation:l 6s steps(1) infinite}@keyframes l{0%{transform:translate(-45px,8px)}"
+         "8%{transform:translate(-30px,8px)}16%{transform:translate(-15px,8px)}24%,100%{transform:none}}")
+
+def card_invoice():
+    cv = Canvas(300, 64, BLACK)
+    cv.text(14, 15, "INVOICE", WHITE, True); cv.text(14, 35, "WORKBENCH", WHITE, True)
+    for s in range(3):                           # order, delivery, invoice
+        x = 156 + s*46
+        cv.rect(x, 8, 38, 56, WHITE); cv.rect(x+5, 14, (18, 24, 14)[s], 2, SLATE)
+        for i, w in enumerate((18, 14, 16)):
+            bad = s == 2 and i == 2              # billed for the wrong item
+            cv.rect(x+5, 22+i*12, 5, 5, RED if bad else GREY)
+            cv.rect(x+13, 23+i*12, 20 if bad else w, 2, RED if bad else GREY)
+    row = Canvas(300, 64)
+    for d in (0, 1):
+        x, y, w, h = 152+d, 42+d, 138-2*d, 13-2*d
+        row.rect(x, y, w, 1, RED); row.rect(x, y+h-1, w, 1, RED); row.rect(x, y, 1, h, RED); row.rect(x+w-1, y, 1, h, RED)
+    save("project-invoice.svg", cv, "Invoice Reconciliation Workbench", f'<g class="r">{row.paths()}</g>',
+         ".r{animation:r 6s steps(1) infinite}@keyframes r{0%{transform:translate(0,-24px)}"
+         "12%{transform:translate(0,-12px)}24%,100%{transform:none}}")
+
 def heading(name, t):
     n = Canvas(400, 14); w = n.text(0, 0, t, RED, True)-2; n.w = w
     save(name, n, t.capitalize(), scale=2)
@@ -174,7 +214,7 @@ def button(name, icon, label, title):
     save(name, cv, title)
 
 def tools():
-    cv = Canvas(300, 89)
+    cv = Canvas(300, 120)
     cv.rect(0, 0, 300, 27, BLACK); cv.rect(4, 4, 19, 19, RED)
     cv.art(7, 7, ICONS["RAG"], BLACK); cv.text(29, 10, "RAG", WHITE)
     x = 102+29                                   # lines up with the labels below
@@ -191,7 +231,7 @@ def tools():
         cv.art(x+7, y+7, ICONS[t], BLACK); cv.text(x+29, y+10, t, WHITE)
     save("tools.svg", cv, "Tools: RAG, " + ", ".join(TOOLS))
 
-banner(); card_fca(); tools()
+banner(); card_fca(); card_datasherlock(); card_invoice(); tools()
 button("website.svg", "WEB", WEBSITE, "Visit " + WEBSITE.lower())
 button("linkedin.svg", "LINKEDIN", "LINKEDIN", "LinkedIn")
-heading("h-project.svg", "PROJECT"); heading("h-tools.svg", "TOOLS")
+heading("h-projects.svg", "PROJECTS"); heading("h-tools.svg", "TOOLS")
